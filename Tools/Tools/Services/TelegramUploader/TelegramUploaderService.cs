@@ -162,7 +162,7 @@ internal class TelegramUploaderService : ITelegramService
                 UIOption.OnlyErrorDialogs,
                 RecycleOption.SendToRecycleBin);
 
-            progress?.Report($"The source file {Path.GetFileName(inputFilePath)} has been deleted.{Environment.NewLine}");
+            progress?.Report($"The source file has been deleted.{Environment.NewLine}");
         }
         catch (Exception exception)
         {

@@ -36,7 +36,7 @@ partial class FilesRenamingForm
         appGroupBox1 = new Tools.ControlLibrary.Containers.AppGroupBox();
         appTableLayout3 = new Tools.ControlLibrary.Layouts.AppTableLayout();
         appLabel1 = new Tools.ControlLibrary.Texts.AppLabel();
-        _textBoxFolderPath = new Tools.ControlLibrary.Controls.AppTextBox();
+        _textBoxInputFolderPath = new Tools.ControlLibrary.Controls.AppTextBox();
         _buttonBrowseFolder = new Tools.ControlLibrary.Buttons.AppIconButton();
         appGroupBox2 = new Tools.ControlLibrary.Containers.AppGroupBox();
         appTableLayout4 = new Tools.ControlLibrary.Layouts.AppTableLayout();
@@ -46,6 +46,8 @@ partial class FilesRenamingForm
         _textBoxOutputFileDescription = new Tools.ControlLibrary.Controls.AppTextBox();
         appNormalText1 = new Tools.ControlLibrary.Texts.AppNormalText();
         appGroupBox3 = new Tools.ControlLibrary.Containers.AppGroupBox();
+        appNormalText4 = new Tools.ControlLibrary.Texts.AppNormalText();
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder = new CheckBox();
         _labelTimeStampStringFormat = new Tools.ControlLibrary.Texts.AppNormalText();
         _textBoxTimeStampStringFormat = new Tools.ControlLibrary.Controls.AppTextBox();
         _checkBoxShouldIncludeTimeStampInTheFileName = new CheckBox();
@@ -169,7 +171,7 @@ partial class FilesRenamingForm
         appTableLayout3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100.000008F));
         appTableLayout3.ColumnStyles.Add(new ColumnStyle());
         appTableLayout3.Controls.Add(appLabel1, 0, 0);
-        appTableLayout3.Controls.Add(_textBoxFolderPath, 1, 0);
+        appTableLayout3.Controls.Add(_textBoxInputFolderPath, 1, 0);
         appTableLayout3.Controls.Add(_buttonBrowseFolder, 2, 0);
         appTableLayout3.Location = new Point(9, 33);
         appTableLayout3.Margin = new Padding(0, 0, 0, 18);
@@ -190,15 +192,16 @@ partial class FilesRenamingForm
         appLabel1.TabIndex = 2;
         appLabel1.Text = "Folder path *";
         // 
-        // _textBoxFolderPath
+        // _textBoxInputFolderPath
         // 
-        _textBoxFolderPath.Dock = DockStyle.Fill;
-        _textBoxFolderPath.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        _textBoxFolderPath.Location = new Point(129, 0);
-        _textBoxFolderPath.Margin = new Padding(0);
-        _textBoxFolderPath.Name = "_textBoxFolderPath";
-        _textBoxFolderPath.Size = new Size(552, 31);
-        _textBoxFolderPath.TabIndex = 1;
+        _textBoxInputFolderPath.Dock = DockStyle.Fill;
+        _textBoxInputFolderPath.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        _textBoxInputFolderPath.Location = new Point(129, 0);
+        _textBoxInputFolderPath.Margin = new Padding(0);
+        _textBoxInputFolderPath.Name = "_textBoxInputFolderPath";
+        _textBoxInputFolderPath.Size = new Size(552, 31);
+        _textBoxInputFolderPath.TabIndex = 1;
+        _textBoxInputFolderPath.TextChanged += TextBoxFolderPath_TextChanged;
         // 
         // _buttonBrowseFolder
         // 
@@ -309,6 +312,8 @@ partial class FilesRenamingForm
         // appGroupBox3
         // 
         appGroupBox3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        appGroupBox3.Controls.Add(appNormalText4);
+        appGroupBox3.Controls.Add(_checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder);
         appGroupBox3.Controls.Add(_labelTimeStampStringFormat);
         appGroupBox3.Controls.Add(_textBoxTimeStampStringFormat);
         appGroupBox3.Controls.Add(_checkBoxShouldIncludeTimeStampInTheFileName);
@@ -325,6 +330,30 @@ partial class FilesRenamingForm
         appGroupBox3.TabIndex = 2;
         appGroupBox3.TabStop = false;
         appGroupBox3.Text = "Options";
+        // 
+        // appNormalText4
+        // 
+        appNormalText4.AutoSize = true;
+        appNormalText4.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        appNormalText4.Location = new Point(52, 218);
+        appNormalText4.Margin = new Padding(0, 0, 0, 9);
+        appNormalText4.Name = "appNormalText4";
+        appNormalText4.Size = new Size(444, 75);
+        appNormalText4.TabIndex = 15;
+        appNormalText4.Text = "Note: If the parent folder has this pattern: \r\n<file name>_<file description> \r\nthen the nested files will atomatically inherit that name.";
+        // 
+        // _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder
+        // 
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.AutoSize = true;
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Font = new Font("Segoe UI", 13F);
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Location = new Point(36, 180);
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Margin = new Padding(27, 0, 0, 9);
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Name = "_checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder";
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Size = new Size(182, 29);
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.TabIndex = 14;
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Text = "Include nested files";
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.UseVisualStyleBackColor = true;
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.CheckedChanged += CheckBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder_CheckedChanged;
         // 
         // _labelTimeStampStringFormat
         // 
@@ -370,21 +399,23 @@ partial class FilesRenamingForm
         appPanel1.Controls.Add(_radioButtonShouldOrderFilesByName);
         appPanel1.Controls.Add(_radioButtonShouldNotOrderFiles);
         appPanel1.Controls.Add(_radioButtonShouldOrderFilesByLastModifiedDate);
-        appPanel1.Location = new Point(36, 214);
+        appPanel1.Location = new Point(36, 336);
         appPanel1.Margin = new Padding(27, 0, 0, 0);
         appPanel1.Name = "appPanel1";
-        appPanel1.Size = new Size(703, 147);
+        appPanel1.Size = new Size(703, 32);
         appPanel1.TabIndex = 10;
         // 
         // _radioButtonShouldOrderFilesByCreationDate
         // 
         _radioButtonShouldOrderFilesByCreationDate.AutoSize = true;
+        _radioButtonShouldOrderFilesByCreationDate.Checked = true;
         _radioButtonShouldOrderFilesByCreationDate.Font = new Font("Segoe UI", 13F);
-        _radioButtonShouldOrderFilesByCreationDate.Location = new Point(0, 76);
-        _radioButtonShouldOrderFilesByCreationDate.Margin = new Padding(0, 0, 0, 9);
+        _radioButtonShouldOrderFilesByCreationDate.Location = new Point(314, 0);
+        _radioButtonShouldOrderFilesByCreationDate.Margin = new Padding(0, 0, 9, 9);
         _radioButtonShouldOrderFilesByCreationDate.Name = "_radioButtonShouldOrderFilesByCreationDate";
         _radioButtonShouldOrderFilesByCreationDate.Size = new Size(157, 29);
         _radioButtonShouldOrderFilesByCreationDate.TabIndex = 10;
+        _radioButtonShouldOrderFilesByCreationDate.TabStop = true;
         _radioButtonShouldOrderFilesByCreationDate.Text = "By creation date";
         _radioButtonShouldOrderFilesByCreationDate.UseVisualStyleBackColor = true;
         // 
@@ -393,7 +424,7 @@ partial class FilesRenamingForm
         _radioButtonShouldOrderFilesByName.AutoSize = true;
         _radioButtonShouldOrderFilesByName.Font = new Font("Segoe UI", 13F);
         _radioButtonShouldOrderFilesByName.Location = new Point(0, 0);
-        _radioButtonShouldOrderFilesByName.Margin = new Padding(0, 0, 0, 9);
+        _radioButtonShouldOrderFilesByName.Margin = new Padding(0, 0, 9, 9);
         _radioButtonShouldOrderFilesByName.Name = "_radioButtonShouldOrderFilesByName";
         _radioButtonShouldOrderFilesByName.Size = new Size(98, 29);
         _radioButtonShouldOrderFilesByName.TabIndex = 6;
@@ -403,14 +434,12 @@ partial class FilesRenamingForm
         // _radioButtonShouldNotOrderFiles
         // 
         _radioButtonShouldNotOrderFiles.AutoSize = true;
-        _radioButtonShouldNotOrderFiles.Checked = true;
         _radioButtonShouldNotOrderFiles.Font = new Font("Segoe UI", 13F);
-        _radioButtonShouldNotOrderFiles.Location = new Point(0, 114);
-        _radioButtonShouldNotOrderFiles.Margin = new Padding(0);
+        _radioButtonShouldNotOrderFiles.Location = new Point(480, 0);
+        _radioButtonShouldNotOrderFiles.Margin = new Padding(0, 0, 9, 9);
         _radioButtonShouldNotOrderFiles.Name = "_radioButtonShouldNotOrderFiles";
         _radioButtonShouldNotOrderFiles.Size = new Size(73, 29);
         _radioButtonShouldNotOrderFiles.TabIndex = 9;
-        _radioButtonShouldNotOrderFiles.TabStop = true;
         _radioButtonShouldNotOrderFiles.Text = "None";
         _radioButtonShouldNotOrderFiles.UseVisualStyleBackColor = true;
         // 
@@ -418,8 +447,8 @@ partial class FilesRenamingForm
         // 
         _radioButtonShouldOrderFilesByLastModifiedDate.AutoSize = true;
         _radioButtonShouldOrderFilesByLastModifiedDate.Font = new Font("Segoe UI", 13F);
-        _radioButtonShouldOrderFilesByLastModifiedDate.Location = new Point(0, 38);
-        _radioButtonShouldOrderFilesByLastModifiedDate.Margin = new Padding(0, 0, 0, 9);
+        _radioButtonShouldOrderFilesByLastModifiedDate.Location = new Point(107, 0);
+        _radioButtonShouldOrderFilesByLastModifiedDate.Margin = new Padding(0, 0, 9, 9);
         _radioButtonShouldOrderFilesByLastModifiedDate.Name = "_radioButtonShouldOrderFilesByLastModifiedDate";
         _radioButtonShouldOrderFilesByLastModifiedDate.Size = new Size(198, 29);
         _radioButtonShouldOrderFilesByLastModifiedDate.TabIndex = 8;
@@ -441,12 +470,12 @@ partial class FilesRenamingForm
         // 
         appNormalText2.AutoSize = true;
         appNormalText2.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        appNormalText2.Location = new Point(9, 180);
+        appNormalText2.Location = new Point(9, 302);
         appNormalText2.Margin = new Padding(0, 0, 0, 9);
         appNormalText2.Name = "appNormalText2";
-        appNormalText2.Size = new Size(258, 25);
+        appNormalText2.Size = new Size(121, 25);
         appNormalText2.TabIndex = 5;
-        appNormalText2.Text = "Ordering rule before renaming:";
+        appNormalText2.Text = "Ordering rule:";
         // 
         // _checkBoxShouldKeepOriginalFileNameAndOnlyAppendFileDescription
         // 
@@ -519,7 +548,7 @@ partial class FilesRenamingForm
     private ControlLibrary.Containers.AppGroupBox appGroupBox1;
     private ControlLibrary.Layouts.AppTableLayout appTableLayout3;
     private ControlLibrary.Buttons.AppIconButton _buttonBrowseFolder;
-    private ControlLibrary.Controls.AppTextBox _textBoxFolderPath;
+    private ControlLibrary.Controls.AppTextBox _textBoxInputFolderPath;
     private ControlLibrary.Texts.AppLabel appLabel1;
     private ControlLibrary.Layouts.AppTableLayout appTableLayout4;
     private ControlLibrary.Texts.AppLabel _labelOutputFileName;
@@ -545,4 +574,6 @@ partial class FilesRenamingForm
     private CheckBox _checkBoxShouldIncludeTimeStampInTheFileName;
     private ControlLibrary.Texts.AppNormalText _labelTimeStampStringFormat;
     private ControlLibrary.Controls.AppTextBox _textBoxTimeStampStringFormat;
+    private CheckBox _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder;
+    private ControlLibrary.Texts.AppNormalText appNormalText4;
 }

@@ -6,9 +6,12 @@ internal class FilesRenamingFormData
     public string OutputFileName { get; set; } = string.Empty;
     public string OutputFileDescription { get; set; } = string.Empty;
 
+    // Options
     public bool ShouldKeepOriginalFileNameAndOnlyAppendFileDescription { get; set; } = false;
     public bool ShouldIncludeTimeStampInTheFileName { get; set; } = true;
     public string TimeStampStringFormat { get; set; } = string.Empty;
+    public bool ShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder { get; set; } = false;
+
     public bool ShouldOrderFilesByName { get; set; } = false;
     public bool ShouldOrderFilesByLastModifiedDate { get; set; } = false;
     public bool ShouldOrderFilesByCreationDate { get; set; } = false;
