@@ -1,19 +1,69 @@
 ﻿using System.Text;
+using System.Text.RegularExpressions;
+using TL;
 using Tools.Models.FilesRenaming;
 
 namespace Tools.Services.FilesRenaming;
 
 internal class FilesRenamingService : IFilesRenamingService
 {
+    private static readonly Regex FolderPattern = new(@"^(?<name>[^_]+)_(?<description>.+)$");
+
     public async Task StartAsync(Request request, IProgress<string>? progress = null)
     {
         ValidateRequest(request);
 
+        // Rename all the files in the source folder
+        RenameFiles(request, progress);
+
+        if (request
+            .Options
+            .ShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder)
+        {
+            // Rename all the files in the sub folders
+            var subFolderPaths = Directory.EnumerateDirectories(
+                request.InputFolderPath, "*", SearchOption.AllDirectories);
+
+            foreach (var subFolderPath in subFolderPaths)
+            {
+                var subFolderName = new DirectoryInfo(subFolderPath).Name;
+                var folderPatternMatch = FolderPattern.Match(subFolderName);
+
+                // Output file name will be the sub folder name
+                var subOutputFileName = subFolderName;
+                var subOutputFileDescription = "";
+
+                // If we found a match of <file name>_<file description>,
+                // we will use the file name and description instead of the folder name
+                if (folderPatternMatch.Success)
+                {
+                    subOutputFileName = folderPatternMatch.Groups["name"].Value;
+                    subOutputFileDescription = folderPatternMatch.Groups["description"].Value;
+                }
+
+                var subRequest = new Request
+                {
+                    InputFolderPath = subFolderPath,
+                    OutputFileName = subOutputFileName,
+                    OutputFileDescription = subOutputFileDescription,
+                    // Reuse the same options as the parent request
+                    Options = request.Options
+                };
+
+                RenameFiles(subRequest, progress);
+            }
+        }
+
+        progress?.Report($"All files have been renamed.{Environment.NewLine}");
+    }
+
+    private static void RenameFiles(Request request, IProgress<string>? progress)
+    {
         FileInfo[] files = GetFiles(request.InputFolderPath, request.Options);
 
         for (int index = 0; index < files.Length; index++)
         {
-            progress?.Report($"Renaming file {files[index].Name} -> ");
+            progress?.Report($"Renaming file {files[index].Name} to ");
 
             StringBuilder newFileName = new($"");
 
@@ -44,14 +94,14 @@ internal class FilesRenamingService : IFilesRenamingService
             // File extension
             newFileName.Append($"{files[index].Extension}");
 
+            progress?.Report($"{newFileName} -> ");
+
             string newFilePath = Path.Combine(request.InputFolderPath, newFileName.ToString());
 
             // Rename the file
             File.Move(files[index].FullName, newFilePath);
             progress?.Report($"Done.{Environment.NewLine}");
         }
-
-        progress?.Report($"All files have been renamed.{Environment.NewLine}");
     }
 
     private static FileInfo[] GetFiles(string inputFolderPath, Options options)
@@ -62,8 +112,8 @@ internal class FilesRenamingService : IFilesRenamingService
             ? [.. files.OrderBy(f => f.Name)]
             : options.ShouldOrderFilesByLastModifiedDate
             ? [.. files.OrderBy(f => f.LastWriteTime)]
-            : options.ShouldOrderFilesByCreationDate 
-            ? [.. files.OrderBy(f => f.CreationTime)] 
+            : options.ShouldOrderFilesByCreationDate
+            ? [.. files.OrderBy(f => f.CreationTime)]
             : files ?? [];
     }
 
@@ -76,7 +126,8 @@ internal class FilesRenamingService : IFilesRenamingService
         }
 
         if (string.IsNullOrWhiteSpace(request.OutputFileName)
-            && request.Options.ShouldKeepOriginalFileNameAndOnlyAppendFileDescription == false)
+            && (request.Options.ShouldKeepOriginalFileNameAndOnlyAppendFileDescription == false
+            || request.Options.ShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder == false))
         {
             throw new FileNotFoundException("Error! File name can't be empty.");
         }

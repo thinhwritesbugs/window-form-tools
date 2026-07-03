@@ -182,7 +182,7 @@ internal class VideoTrimmingService : IVideoTrimmingService
                 UIOption.OnlyErrorDialogs,
                 RecycleOption.SendToRecycleBin);
 
-            progress?.Report($"Deleted the source video {Path.GetFileName(inputFilePath)}.");
+            progress?.Report($"The source video has been deleted.{Environment.NewLine}");
         }
         catch (Exception exception)
         {
