@@ -75,14 +75,21 @@ internal class FilesRenamingService : IFilesRenamingService
             }
             else
             {
-                // Else, we must include the timestamp (optional) and index before adding the file description
+                // Else, we must include the timestamp or index before adding the file description
                 newFileName.Append($"{request.OutputFileName}");
 
-                // Timestamp & index
+                // Timestamp
                 if (request.Options.ShouldIncludeTimeStampInTheFileName)
                 {
-                    newFileName.Append($"_{DateTime.Now.ToString(request.Options.TimeStampStringFormat)}_{index}");
+                    newFileName.Append($"_{DateTime.Now.ToString(request.Options.TimeStampStringFormat)}");
                 }
+
+                // index
+                if (request.Options.ShouldIncludeIndex)
+                {
+                    newFileName.Append($"_{(index + 1).ToString().PadLeft(request.Options.TotalIndexDigits, '0')}");
+                }
+
             }
 
             // File description

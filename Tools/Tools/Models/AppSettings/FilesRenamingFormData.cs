@@ -10,6 +10,8 @@ internal class FilesRenamingFormData
     public bool ShouldKeepOriginalFileNameAndOnlyAppendFileDescription { get; set; } = false;
     public bool ShouldIncludeTimeStampInTheFileName { get; set; } = true;
     public string TimeStampStringFormat { get; set; } = string.Empty;
+    public bool ShouldIncludeIndex { get; set; } = true;
+    public int TotalIndexDigits { get; set; } = 3;
     public bool ShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder { get; set; } = false;
 
     public bool ShouldOrderFilesByName { get; set; } = false;

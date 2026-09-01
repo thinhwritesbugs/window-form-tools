@@ -46,6 +46,8 @@ partial class FilesRenamingForm
         _textBoxOutputFileDescription = new Tools.ControlLibrary.Controls.AppTextBox();
         appNormalText1 = new Tools.ControlLibrary.Texts.AppNormalText();
         appGroupBox3 = new Tools.ControlLibrary.Containers.AppGroupBox();
+        _textBoxTotalIndexDigits = new NumericUpDown();
+        _checkBoxShouldIncludeIndex = new CheckBox();
         appNormalText4 = new Tools.ControlLibrary.Texts.AppNormalText();
         _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder = new CheckBox();
         _labelTimeStampStringFormat = new Tools.ControlLibrary.Texts.AppNormalText();
@@ -68,6 +70,7 @@ partial class FilesRenamingForm
         appGroupBox2.SuspendLayout();
         appTableLayout4.SuspendLayout();
         appGroupBox3.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_textBoxTotalIndexDigits).BeginInit();
         appPanel1.SuspendLayout();
         appGroupBox4.SuspendLayout();
         SuspendLayout();
@@ -305,13 +308,15 @@ partial class FilesRenamingForm
         appNormalText1.Location = new Point(0, 83);
         appNormalText1.Margin = new Padding(0, 0, 0, 9);
         appNormalText1.Name = "appNormalText1";
-        appNormalText1.Size = new Size(519, 50);
+        appNormalText1.Size = new Size(505, 50);
         appNormalText1.TabIndex = 5;
-        appNormalText1.Text = "Batch renaming files by the following format: \r\n<file name>[_timestamp]_<index>[_<file description>].extension";
+        appNormalText1.Text = "Batch renaming files by the following format: \r\n<file name>[_timestamp][_index][_<file description>].extension";
         // 
         // appGroupBox3
         // 
         appGroupBox3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        appGroupBox3.Controls.Add(_textBoxTotalIndexDigits);
+        appGroupBox3.Controls.Add(_checkBoxShouldIncludeIndex);
         appGroupBox3.Controls.Add(appNormalText4);
         appGroupBox3.Controls.Add(_checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder);
         appGroupBox3.Controls.Add(_labelTimeStampStringFormat);
@@ -331,11 +336,33 @@ partial class FilesRenamingForm
         appGroupBox3.TabStop = false;
         appGroupBox3.Text = "Options";
         // 
+        // _textBoxTotalIndexDigits
+        // 
+        _textBoxTotalIndexDigits.Location = new Point(586, 183);
+        _textBoxTotalIndexDigits.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
+        _textBoxTotalIndexDigits.Name = "_textBoxTotalIndexDigits";
+        _textBoxTotalIndexDigits.Size = new Size(43, 31);
+        _textBoxTotalIndexDigits.TabIndex = 18;
+        _textBoxTotalIndexDigits.Value = new decimal(new int[] { 3, 0, 0, 0 });
+        // 
+        // _checkBoxShouldIncludeIndex
+        // 
+        _checkBoxShouldIncludeIndex.AutoSize = true;
+        _checkBoxShouldIncludeIndex.Font = new Font("Segoe UI", 13F);
+        _checkBoxShouldIncludeIndex.Location = new Point(36, 183);
+        _checkBoxShouldIncludeIndex.Margin = new Padding(18, 0, 0, 9);
+        _checkBoxShouldIncludeIndex.Name = "_checkBoxShouldIncludeIndex";
+        _checkBoxShouldIncludeIndex.Size = new Size(547, 29);
+        _checkBoxShouldIncludeIndex.TabIndex = 16;
+        _checkBoxShouldIncludeIndex.Text = "Include index with total number of digits, including leading zeros:";
+        _checkBoxShouldIncludeIndex.UseVisualStyleBackColor = true;
+        _checkBoxShouldIncludeIndex.CheckedChanged += CheckBoxShouldIncludeIndex_CheckedChanged;
+        // 
         // appNormalText4
         // 
         appNormalText4.AutoSize = true;
         appNormalText4.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        appNormalText4.Location = new Point(52, 218);
+        appNormalText4.Location = new Point(52, 261);
         appNormalText4.Margin = new Padding(0, 0, 0, 9);
         appNormalText4.Name = "appNormalText4";
         appNormalText4.Size = new Size(444, 75);
@@ -346,7 +373,7 @@ partial class FilesRenamingForm
         // 
         _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.AutoSize = true;
         _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Font = new Font("Segoe UI", 13F);
-        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Location = new Point(36, 180);
+        _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Location = new Point(36, 223);
         _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Margin = new Padding(27, 0, 0, 9);
         _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Name = "_checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder";
         _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder.Size = new Size(182, 29);
@@ -370,7 +397,7 @@ partial class FilesRenamingForm
         // 
         _textBoxTimeStampStringFormat.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
         _textBoxTimeStampStringFormat.Location = new Point(274, 143);
-        _textBoxTimeStampStringFormat.Margin = new Padding(9, 0, 0, 0);
+        _textBoxTimeStampStringFormat.Margin = new Padding(9, 0, 0, 9);
         _textBoxTimeStampStringFormat.Name = "_textBoxTimeStampStringFormat";
         _textBoxTimeStampStringFormat.Size = new Size(222, 31);
         _textBoxTimeStampStringFormat.TabIndex = 12;
@@ -399,7 +426,7 @@ partial class FilesRenamingForm
         appPanel1.Controls.Add(_radioButtonShouldOrderFilesByName);
         appPanel1.Controls.Add(_radioButtonShouldNotOrderFiles);
         appPanel1.Controls.Add(_radioButtonShouldOrderFilesByLastModifiedDate);
-        appPanel1.Location = new Point(36, 336);
+        appPanel1.Location = new Point(36, 379);
         appPanel1.Margin = new Padding(27, 0, 0, 0);
         appPanel1.Name = "appPanel1";
         appPanel1.Size = new Size(703, 32);
@@ -470,7 +497,7 @@ partial class FilesRenamingForm
         // 
         appNormalText2.AutoSize = true;
         appNormalText2.Font = new Font("Segoe UI", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        appNormalText2.Location = new Point(9, 302);
+        appNormalText2.Location = new Point(9, 345);
         appNormalText2.Margin = new Padding(0, 0, 0, 9);
         appNormalText2.Name = "appNormalText2";
         appNormalText2.Size = new Size(121, 25);
@@ -536,6 +563,7 @@ partial class FilesRenamingForm
         appTableLayout4.PerformLayout();
         appGroupBox3.ResumeLayout(false);
         appGroupBox3.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)_textBoxTotalIndexDigits).EndInit();
         appPanel1.ResumeLayout(false);
         appPanel1.PerformLayout();
         appGroupBox4.ResumeLayout(false);
@@ -576,4 +604,6 @@ partial class FilesRenamingForm
     private ControlLibrary.Controls.AppTextBox _textBoxTimeStampStringFormat;
     private CheckBox _checkBoxShouldIncludeNestedFilesWithNameAndDescriptionDefinedBTheirParentFolder;
     private ControlLibrary.Texts.AppNormalText appNormalText4;
+    private CheckBox _checkBoxShouldIncludeIndex;
+    private NumericUpDown _textBoxTotalIndexDigits;
 }
