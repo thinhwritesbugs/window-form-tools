@@ -116,7 +116,48 @@ internal class FilesRenamingService : IFilesRenamingService
         var files = new DirectoryInfo(inputFolderPath).GetFiles();
 
         return options.ShouldOrderFilesByName
-            ? [.. files.OrderBy(f => f.Name)]
+            ? [.. files
+            .Select(file =>
+            {
+                // Get the filename without the extension.
+                // Example: "file 10.txt" -> "file 10"
+                var name = Path.GetFileNameWithoutExtension(file.Name);
+
+                // Look for a number at the end of the filename.
+                // Example:
+                // "file 10" -> finds "10"
+                // "file"    -> finds nothing
+                var match = Regex.Match(name, @"(\d+)$");
+
+                // If there is a number, use it.
+                // Otherwise, treat the file as number 0.
+                var number = match.Success
+                    ? int.Parse(match.Value)
+                    : 0;
+
+                // Remove the trailing number to get the text portion.
+                // Example:
+                // "file 10" -> "file"
+                // "file"    -> "file"
+                var text = match.Success
+                    ? name[..match.Index].Trim()
+                    : name;
+
+                return new
+                {
+                    File = file,
+                    Text = text,
+                    Number = number
+                };
+            })
+            // First sort by the text portion.
+            .OrderBy(x => x.Text)
+
+            // Then sort numerically instead of alphabetically.
+            .ThenBy(x => x.Number)
+
+            // Return the original FileInfo objects.
+            .Select(x => x.File)]
             : options.ShouldOrderFilesByLastModifiedDate
             ? [.. files.OrderBy(f => f.LastWriteTime)]
             : options.ShouldOrderFilesByCreationDate
