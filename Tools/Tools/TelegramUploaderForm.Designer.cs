@@ -165,7 +165,7 @@ partial class TelegramUploaderForm
         _groupBoxLogin.Size = new Size(748, 253);
         _groupBoxLogin.TabIndex = 0;
         _groupBoxLogin.TabStop = false;
-        _groupBoxLogin.Text = "LoginAndLoadChats";
+        _groupBoxLogin.Text = "Login and load chats";
         // 
         // appTableLayout2
         // 
@@ -202,9 +202,9 @@ partial class TelegramUploaderForm
         appLabel1.Location = new Point(0, 0);
         appLabel1.Margin = new Padding(0, 0, 9, 9);
         appLabel1.Name = "appLabel1";
-        appLabel1.Size = new Size(137, 25);
+        appLabel1.Size = new Size(69, 25);
         appLabel1.TabIndex = 0;
-        appLabel1.Text = "AppRequest ID";
+        appLabel1.Text = "App ID";
         // 
         // appLabel2
         // 
@@ -213,9 +213,9 @@ partial class TelegramUploaderForm
         appLabel2.Location = new Point(374, 0);
         appLabel2.Margin = new Padding(9, 0, 9, 9);
         appLabel2.Name = "appLabel2";
-        appLabel2.Size = new Size(201, 25);
+        appLabel2.Size = new Size(133, 25);
         appLabel2.TabIndex = 1;
-        appLabel2.Text = "AppRequest hash code";
+        appLabel2.Text = "App hash code";
         // 
         // _buttonLoginOrVerify
         // 
