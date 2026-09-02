@@ -39,8 +39,7 @@ internal partial class TelegramUploaderForm : Form, IForm
         _textBoxAppId.Enabled = true;
         _textBoxAppHashCode.Enabled = true;
         _textBoxPhoneNumber.Enabled = true;
-        _textBoxVerificationCode.Enabled = true;
-        _buttonLogOut.Enabled = true;
+        _buttonLogOut.Enabled = false;
 
         _groupBoxInput.Enabled = false;
         _groupBoxOptions.Enabled = false;
@@ -147,15 +146,17 @@ internal partial class TelegramUploaderForm : Form, IForm
 
             if (loginStatus == LoginStatus.VerificationCodeRequired)
             {
+                _labelVerificationCode.Enabled = true;
                 _textBoxVerificationCode.Enabled = true;
                 _textBoxVerificationCode.Focus();
                 _buttonLoginOrVerify.Text = "Verify";
             }
             else if (loginStatus == LoginStatus.LoggedIn)
             {
+                _labelVerificationCode.Enabled = false;
                 _textBoxVerificationCode.Enabled = false;
                 _buttonLoginOrVerify.Enabled = false;
-                _buttonLoginOrVerify.Text = "LoginAndLoadChats";
+                _buttonLoginOrVerify.Text = "Login";
                 _buttonLogOut.Enabled = true;
 
                 _groupBoxInput.Enabled = true;
